@@ -1,0 +1,90 @@
+/* (A) Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5; /* Light grey background */
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* (B) Cards / Containers */
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    /* Adds: Card effect, Rounded edges, Shadow */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+/* Basic styling for form elements */
+input[type="text"],
+select,
+button {
+    padding: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* (C) Task Cards */
+.task {
+    /* Blue left border */
+    border-left: 5px solid #007bff;
+    padding: 10px;
+    margin-bottom: 10px;
+    /* White card background */
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); 
+}
+
+/* Optional status-based colors for clarity */
+.task.pending {
+    border-left-color: #ffc107; /* Yellow */
+}
+
+.task.completed {
+    border-left-color: #28a745; /* Green */
+}
+
+.task h4 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.task p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+#memberList {
+    list-style: none;
+    padding: 0;
+}
+
+#memberList li {
+    display: inline-block;
+    background: #e9ecef;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-right: 5px;
+    margin-top: 5px;
+}

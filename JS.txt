@@ -1,0 +1,74 @@
+// Data stores
+let teamMembers = []; 
+let tasks = [];
+
+// (A) Add Member Logic
+function addMember() {
+    const memberNameInput = document.getElementById('memberName');
+    const memberName = memberNameInput.value.trim();
+
+    if (memberName) {
+        // 1. Add team member to the array
+        teamMembers.push(memberName);
+        
+        // 2. Display member in the <ul> list
+        const memberList = document.getElementById('memberList');
+        const listItem = document.createElement('li');
+        listItem.textContent = memberName;
+        memberList.appendChild(listItem);
+        
+        // 3. Clear the input field
+        memberNameInput.value = '';
+    }
+}
+
+// (B) Add Task Logic
+function addTask() {
+    const title = document.getElementById('taskTitle').value.trim();
+    const assignee = document.getElementById('taskAssign').value.trim();
+    const status = document.getElementById('taskStatus').value;
+
+    if (title && assignee) {
+        // 1. Create a new task object
+        const newTask = {
+            id: Date.now(), // Unique ID
+            title: title,
+            assignee: assignee,
+            status: status
+        };
+
+        // 2. Add task to the tasks array
+        tasks.push(newTask);
+        
+        // 3. Clear the form fields
+        document.getElementById('taskTitle').value = '';
+        document.getElementById('taskAssign').value = '';
+        document.getElementById('taskStatus').value = 'pending';
+
+        // 4. Display the task card on the board
+        displayTaskCard(newTask);
+    } else {
+        alert('Please fill in both Task Title and Person Responsible.');
+    }
+}
+
+// (C) Display Task Card Logic
+function displayTaskCard(task) {
+    const taskBoard = document.getElementById('taskBoard');
+
+    // Create the task card element
+    const card = document.createElement('div');
+    // The class list applies the base 'task' style and a status-specific style
+    card.classList.add('task', task.status); 
+    card.setAttribute('data-id', task.id);
+
+    // Populate card content
+    card.innerHTML = `
+        <h4>${task.title}</h4>
+        <p>Responsible: ${task.assignee}</p>
+        <p>Status: <span style="font-weight: bold;">${task.status.toUpperCase()}</span></p>
+    `;
+
+    // Add the card to the task board
+    taskBoard.appendChild(card);
+}
